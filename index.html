@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A/L Combined Mathematics tuition classes with clear explanations, structured lessons and guided paper discussions." />
+  <meta name="theme-color" content="#101b35" />
+  <title>අභිෂේක් පෙරේරා | A/L Combined Mathematics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #101b35;
+      --navy-2: #172647;
+      --ink: #14213d;
+      --muted: #68748b;
+      --paper: #f7f8fc;
+      --white: #ffffff;
+      --lime: #d8ff62;
+      --lime-dark: #a6d92d;
+      --line: #e7eaf1;
+      --shadow: 0 24px 70px rgba(16, 27, 53, .13);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", "Noto Sans Sinhala", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .demo-strip { background: var(--lime); color: var(--navy); text-align: center; padding: 7px 16px; font-size: 12px; font-weight: 800; letter-spacing: .02em; }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(247,248,252,.88); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(231,234,241,.8); }
+    .nav { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; color: var(--navy); letter-spacing: -.03em; }
+    .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; color: var(--navy); background: var(--lime); border-radius: 13px; font-size: 20px; font-weight: 900; box-shadow: 0 7px 18px rgba(166,217,45,.25); }
+    .brand small { display: block; color: var(--muted); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; font-weight: 700; margin-top: -3px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: #536078; font-size: 13px; font-weight: 700; }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-cta, .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; cursor: pointer; border-radius: 999px; padding: 13px 20px; font-weight: 800; font-size: 13px; transition: transform .2s, box-shadow .2s, background .2s; }
+    .nav-cta, .btn-dark { background: var(--navy); color: white; box-shadow: 0 10px 22px rgba(16,27,53,.16); }
+    .nav-cta:hover, .btn-dark:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(16,27,53,.22); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: white; border-radius: 12px; width: 44px; height: 44px; color: var(--navy); font-size: 22px; cursor: pointer; }
+
+    .hero { position: relative; overflow: hidden; padding: 76px 0 88px; background: radial-gradient(circle at 83% 15%, rgba(216,255,98,.18), transparent 25%), linear-gradient(135deg,#f8f9fd 0%,#f1f4fb 100%); }
+    .hero::before { content: ""; position: absolute; width: 440px; height: 440px; border: 1px solid rgba(16,27,53,.06); border-radius: 50%; right: -180px; bottom: -280px; box-shadow: 0 0 0 45px rgba(16,27,53,.018), 0 0 0 90px rgba(16,27,53,.014); }
+    .hero-grid { display: grid; grid-template-columns: 1.06fr .94fr; align-items: center; gap: 58px; position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; border: 1px solid #e3e9d3; background: rgba(255,255,255,.72); color: #5d7d15; border-radius: 999px; padding: 7px 12px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lime-dark); box-shadow: 0 0 0 4px rgba(166,217,45,.18); }
+    h1 { margin: 22px 0 18px; max-width: 650px; color: var(--navy); font-size: clamp(37px,5.2vw,66px); line-height: 1.13; letter-spacing: -.055em; }
+    h1 .accent { position: relative; white-space: nowrap; z-index: 0; }
+    h1 .accent::after { content: ""; position: absolute; z-index: -1; height: 13px; background: var(--lime); bottom: 4px; left: -3px; right: -5px; border-radius: 3px; transform: rotate(-1.5deg); }
+    .hero-copy { color: var(--muted); max-width: 550px; font-size: 15px; margin: 0 0 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn { padding: 15px 22px; }
+    .btn-lime { background: var(--lime); color: var(--navy); box-shadow: 0 10px 24px rgba(166,217,45,.22); }
+    .btn-lime:hover { transform: translateY(-2px); box-shadow: 0 15px 28px rgba(166,217,45,.3); }
+    .btn-outline { border: 1px solid #dfe4ee; background: white; color: var(--navy); }
+    .btn-outline:hover { transform: translateY(-2px); }
+    .micro-note { color: #8992a4; font-size: 11px; margin-top: 17px; }
+    .hero-visual { min-height: 475px; position: relative; display: grid; place-items: center; }
+    .visual-glow { position: absolute; width: 370px; height: 370px; border-radius: 50%; background: linear-gradient(145deg,#e5ff9a,#c8ed55); filter: blur(1px); }
+    .visual-card { width: min(100%,420px); min-height: 395px; position: relative; z-index: 1; overflow: hidden; border-radius: 34px; background: var(--navy); color: white; box-shadow: var(--shadow); padding: 30px; display: flex; flex-direction: column; justify-content: space-between; }
+    .visual-card::before { content: "∑"; position: absolute; right: -3px; top: 28px; color: rgba(216,255,98,.12); font-size: 250px; line-height: .9; font-weight: 800; }
+    .visual-top { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
+    .visual-tag { color: var(--lime); border: 1px solid rgba(216,255,98,.35); border-radius: 999px; padding: 7px 11px; font-size: 10px; letter-spacing: .1em; font-weight: 800; }
+    .visual-icon { display: grid; place-items: center; width: 43px; height: 43px; background: rgba(255,255,255,.1); border-radius: 14px; font-size: 22px; }
+    .math-board { position: relative; z-index: 1; margin: 30px 0 22px; padding: 24px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.06); border-radius: 20px; transform: rotate(-2deg); }
+    .math-board .formula { font-size: clamp(25px,3vw,38px); font-weight: 700; letter-spacing: -.04em; color: var(--lime); text-align: center; line-height: 1.5; }
+    .math-board .formula-sub { margin-top: 9px; text-align: center; color: #b9c4d9; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .visual-bottom { position: relative; z-index: 1; display: flex; align-items: end; justify-content: space-between; gap: 15px; }
+    .visual-bottom strong { font-size: 23px; display: block; letter-spacing: -.04em; }
+    .visual-bottom span { color: #a9b5ca; font-size: 11px; }
+    .floating-note { position: absolute; z-index: 3; background: white; border: 1px solid #edf0f5; border-radius: 17px; padding: 13px 16px; box-shadow: 0 15px 40px rgba(16,27,53,.12); }
+    .floating-note.one { left: -7px; top: 64px; }
+    .floating-note.two { right: -18px; bottom: 52px; }
+    .floating-note b { display: block; color: var(--navy); font-size: 15px; line-height: 1.2; }
+    .floating-note span { color: var(--muted); font-size: 10px; }
+    .mini-symbol { display: inline-grid; place-items: center; width: 27px; height: 27px; margin-right: 6px; border-radius: 9px; background: #f1f6df; color: #668a19; font-weight: 900; }
+
+    .trust-bar { background: var(--navy); color: white; padding: 22px 0; }
+    .trust-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .trust-item { display: flex; align-items: center; justify-content: center; gap: 12px; text-align: left; }
+    .trust-icon { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 13px; background: rgba(216,255,98,.12); color: var(--lime); font-size: 18px; }
+    .trust-item b { display: block; font-size: 12px; }
+    .trust-item span { display: block; color: #aab6ca; font-size: 10px; }
+
+    section { padding: 88px 0; }
+    .section-head { max-width: 660px; margin: 0 auto 44px; text-align: center; }
+    .section-kicker { color: #759b20; font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { color: var(--navy); font-size: clamp(29px,4vw,43px); line-height: 1.2; letter-spacing: -.045em; margin: 12px 0; }
+    .section-head p { color: var(--muted); font-size: 14px; margin: 0; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .feature-card { padding: 27px; border: 1px solid var(--line); border-radius: 21px; background: white; transition: transform .2s, box-shadow .2s; }
+    .feature-card:hover { transform: translateY(-5px); box-shadow: 0 20px 45px rgba(16,27,53,.07); }
+    .feature-icon { width: 48px; height: 48px; display: grid; place-items: center; background: #f2f7df; border-radius: 15px; color: #668b17; font-size: 21px; margin-bottom: 18px; }
+    .feature-card h3 { margin: 0 0 8px; color: var(--navy); font-size: 17px; }
+    .feature-card p { color: var(--muted); font-size: 12px; margin: 0; }
+
+    .about { background: white; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 65px; }
+    .about-art { min-height: 410px; border-radius: 30px; background: linear-gradient(145deg,#152544,#253a61); padding: 30px; position: relative; overflow: hidden; color: white; }
+    .about-art::before { content: "π"; position: absolute; right: 10px; top: -60px; color: rgba(216,255,98,.14); font-size: 350px; line-height: 1; font-weight: 800; }
+    .about-art-content { position: relative; z-index: 1; height: 100%; min-height: 350px; display: flex; flex-direction: column; justify-content: space-between; }
+    .teacher-avatar { width: 86px; height: 86px; border: 2px solid rgba(216,255,98,.6); border-radius: 27px; display: grid; place-items: center; background: rgba(255,255,255,.1); font-size: 42px; }
+    .about-quote { font-size: 22px; line-height: 1.4; font-weight: 700; max-width: 350px; letter-spacing: -.03em; }
+    .about-quote em { color: var(--lime); font-style: normal; }
+    .about-caption { color: #afbdd3; font-size: 11px; }
+    .about-copy h2 { margin-top: 10px; }
+    .about-copy > p { color: var(--muted); font-size: 14px; }
+    .check-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0; margin: 24px 0 28px; list-style: none; }
+    .check-list li { color: #45516a; font-size: 12px; display: flex; gap: 8px; align-items: center; }
+    .check { width: 20px; height: 20px; flex: 0 0 auto; border-radius: 50%; display: grid; place-items: center; background: #eef7d7; color: #71951f; font-size: 12px; font-weight: 900; }
+
+    .courses { background: #f4f6fb; }
+    .course-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+    .course-card { display: flex; gap: 20px; align-items: flex-start; padding: 27px; background: white; border: 1px solid var(--line); border-radius: 22px; }
+    .course-number { flex: 0 0 52px; height: 52px; display: grid; place-items: center; border-radius: 17px; background: var(--navy); color: var(--lime); font-weight: 800; font-size: 15px; }
+    .course-card h3 { margin: 0 0 7px; color: var(--navy); font-size: 17px; }
+    .course-card p { color: var(--muted); margin: 0 0 13px; font-size: 12px; }
+    .course-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+    .course-meta span { background: #f2f5fa; color: #65718a; padding: 5px 9px; border-radius: 999px; font-size: 10px; font-weight: 700; }
+
+    .schedule-wrap { background: white; border-radius: 25px; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 14px 45px rgba(16,27,53,.05); }
+    .schedule-title { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 26px; background: var(--navy); color: white; }
+    .schedule-title strong { font-size: 16px; }
+    .schedule-title span { color: #b4c1d6; font-size: 11px; }
+    .schedule-table { width: 100%; border-collapse: collapse; }
+    .schedule-table th, .schedule-table td { padding: 17px 24px; text-align: left; border-bottom: 1px solid var(--line); font-size: 12px; }
+    .schedule-table th { color: #8892a4; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; background: #fafbfe; }
+    .schedule-table td { color: #48546d; }
+    .schedule-table td:first-child { color: var(--navy); font-weight: 800; }
+    .schedule-table tr:last-child td { border-bottom: 0; }
+    .class-pill { display: inline-block; background: #f0f7d9; color: #64851b; border-radius: 999px; padding: 5px 10px; font-size: 10px; font-weight: 800; }
+    .schedule-note { padding: 14px 24px; color: #8992a4; font-size: 10px; background: #fafbfe; border-top: 1px solid var(--line); }
+
+    .results { background: var(--navy); color: white; position: relative; overflow: hidden; }
+    .results::after { content: "x²"; position: absolute; right: 3%; bottom: -130px; font-size: 330px; font-weight: 800; color: rgba(255,255,255,.025); pointer-events: none; }
+    .results .section-head { position: relative; z-index: 1; }
+    .results h2 { color: white; }
+    .results .section-head p { color: #aebbd0; }
+    .results .section-kicker { color: var(--lime); }
+    .results-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; position: relative; z-index: 1; }
+    .result-card { padding: 24px; border: 1px solid rgba(255,255,255,.13); background: rgba(255,255,255,.055); border-radius: 20px; }
+    .stars { color: var(--lime); letter-spacing: 3px; font-size: 13px; }
+    .result-card blockquote { margin: 13px 0 20px; color: #d3dbea; font-size: 12px; }
+    .student { display: flex; align-items: center; gap: 10px; }
+    .student-avatar { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: rgba(216,255,98,.16); color: var(--lime); font-size: 12px; font-weight: 800; }
+    .student b { display: block; color: white; font-size: 11px; }
+    .student span { display: block; color: #91a0b8; font-size: 9px; }
+    .demo-disclaimer { color: #8e9cb3; font-size: 10px; text-align: center; margin-top: 18px; position: relative; z-index: 1; }
+
+    .faq-list { max-width: 800px; margin: 0 auto; display: grid; gap: 11px; }
+    .faq-item { border: 1px solid var(--line); background: white; border-radius: 16px; overflow: hidden; }
+    .faq-question { width: 100%; background: transparent; border: 0; padding: 19px 21px; display: flex; justify-content: space-between; align-items: center; gap: 20px; cursor: pointer; text-align: left; color: var(--navy); font-weight: 800; font-size: 13px; }
+    .faq-question span:last-child { color: #7a9f24; font-size: 21px; transition: transform .2s; }
+    .faq-answer { display: none; color: var(--muted); font-size: 12px; padding: 0 21px 19px; max-width: 720px; }
+    .faq-item.open .faq-answer { display: block; }
+    .faq-item.open .faq-question span:last-child { transform: rotate(45deg); }
+
+    .contact { padding: 75px 0; background: linear-gradient(135deg,#eaffad,#d8ff62); }
+    .contact-box { display: grid; grid-template-columns: 1fr .8fr; gap: 40px; align-items: center; }
+    .contact h2 { max-width: 560px; margin: 10px 0; }
+    .contact p { color: #59683b; font-size: 13px; max-width: 500px; }
+    .contact-card { background: white; border-radius: 22px; padding: 24px; box-shadow: 0 20px 45px rgba(81,112,20,.12); }
+    .contact-line { display: flex; align-items: center; gap: 12px; margin: 11px 0; color: #526078; font-size: 12px; }
+    .contact-line strong { color: var(--navy); }
+    .contact-symbol { width: 35px; height: 35px; display: grid; place-items: center; flex: 0 0 auto; background: #f1f6e2; border-radius: 12px; color: #64851b; }
+    .contact-card .btn { width: 100%; margin-top: 13px; }
+    footer { background: #0b1429; color: white; padding: 28px 0; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    .footer-inner p { color: #8290a8; margin: 0; font-size: 10px; }
+    .footer-brand { font-size: 13px; font-weight: 800; }
+    .footer-brand span { color: var(--lime); }
+    .wa-float { position: fixed; right: 22px; bottom: 22px; z-index: 30; width: 56px; height: 56px; display: grid; place-items: center; background: #20c66b; color: white; border-radius: 50%; box-shadow: 0 12px 28px rgba(32,198,107,.35); font-size: 25px; transition: transform .2s; }
+    .wa-float:hover { transform: translateY(-4px) scale(1.03); }
+
+    @media (max-width: 900px) {
+      .hero-grid { gap: 25px; grid-template-columns: 1fr  .85fr; }
+      .hero-visual { min-height: 400px; }
+      .visual-card { min-height: 350px; padding: 23px; }
+      .visual-glow { width: 310px; height: 310px; }
+      .floating-note.one { left: -10px; }
+      .floating-note.two { right: -9px; }
+      .about-grid { gap: 35px; }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(100% - 30px, 560px); }
+      .nav { height: 68px; }
+      .menu-btn { display: block; }
+      .nav-cta { display: none; }
+      .nav-links { display: none; position: absolute; left: 15px; right: 15px; top: 75px; background: white; border: 1px solid var(--line); border-radius: 17px; box-shadow: var(--shadow); padding: 18px; flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links.show { display: flex; }
+      .nav-links a { padding: 11px 7px; }
+      .hero { padding: 50px 0 55px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 35px; }
+      .hero-visual { min-height: 370px; }
+      .visual-card { width: min(88%,390px); min-height: 335px; }
+      .visual-glow { width: 290px; height: 290px; }
+      .floating-note.one { left: 0; top: 26px; }
+      .floating-note.two { right: -1px; bottom: 23px; }
+      .trust-grid { grid-template-columns: 1fr; gap: 15px; }
+      .trust-item { justify-content: flex-start; max-width: 280px; margin: auto; width: 100%; }
+      section { padding: 65px 0; }
+      .feature-grid, .results-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-art { min-height: 330px; }
+      .about-art-content { min-height: 270px; }
+      .course-grid { grid-template-columns: 1fr; }
+      .schedule-wrap { overflow-x: auto; }
+      .schedule-table { min-width: 540px; }
+      .schedule-title { align-items: flex-start; flex-direction: column; gap: 4px; }
+      .check-list { grid-template-columns: 1fr; }
+      .contact-box { grid-template-columns: 1fr; gap: 22px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="demo-strip">SAMPLE WEBSITE • KVSA WEB SOLUTION • DEMO CONTENT — CUSTOMIZE BEFORE PUBLISHING</div>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Home">
+        <span class="brand-mark">∑</span>
+        <span>ABHISHEK PERERA<small>COMBINED MATHEMATICS</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">ගුරුතුමා ගැන</a>
+        <a href="#courses">පන්ති</a>
+        <a href="#schedule">කාලසටහන</a>
+        <a href="#faq">ප්‍රශ්න</a>
+      </nav>
+      <a class="nav-cta" href="#contact">පන්තියට සම්බන්ධ වන්න <span>↗</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">A/L 2027 &nbsp;·&nbsp; COMBINED MATHEMATICS</span>
+          <h1>ගණිතය තේරුම්ගෙන<br><span class="accent">විශ්වාසයෙන්</span> ඉදිරියට යමු.</h1>
+          <p class="hero-copy">සංකීර්ණ ගණිත සංකල්ප සරලව, පියවරෙන් පියවර ඉගෙන ගන්න. නිවැරදි මඟපෙන්වීම, ක්‍රමානුකූල පුහුණුව සහ ප්‍රශ්න සාකච්ඡා සමඟ ඔබේ A/L ගමන සාර්ථක කරගන්න.</p>
+          <div class="hero-actions">
+            <a class="btn btn-lime" href="#contact">අදම විමසන්න <span>↗</span></a>
+            <a class="btn btn-outline" href="#courses">පන්ති විස්තර බලන්න</a>
+          </div>
+          <div class="micro-note">Physical & Online classes · Sinhala medium · Sample teacher profile</div>
+        </div>
+        <div class="hero-visual" aria-label="Mathematics lesson illustration">
+          <div class="visual-glow"></div>
+          <div class="floating-note one"><span class="mini-symbol">✓</span><b>පියවරෙන් පියවර</b><span>පැහැදිලි ඉගැන්වීම</span></div>
+          <div class="visual-card">
+            <div class="visual-top"><span class="visual-tag">LEARN · PRACTICE · GROW</span><span class="visual-icon">✳</span></div>
+            <div class="math-board"><div class="formula">f(x) = ax² + bx + c</div><div class="formula-sub">Understand the concept</div></div>
+            <div class="visual-bottom"><div><strong>Combined Maths</strong><span>ඔබේ අනාගතයට ශක්තිමත් පදනමක්</span></div><span style="font-size:30px;color:var(--lime)">↗</span></div>
+          </div>
+          <div class="floating-note two"><span class="mini-symbol">✎</span><b>Paper Discussion</b><span>විභාගයට සූදානම් වන්න</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-bar">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon">◎</span><div><b>සරල පැහැදිලි කිරීම්</b><span>මූලික සංකල්පයේ සිට</span></div></div>
+        <div class="trust-item"><span class="trust-icon">▤</span><div><b>ක්‍රමානුකූල පුහුණුව</b><span>පාඩමෙන් පාඩමට</span></div></div>
+        <div class="trust-item"><span class="trust-icon">✦</span><div><b>ප්‍රශ්න සාකච්ඡා</b><span>විභාග ප්‍රශ්න සමඟ පුහුණුව</span></div></div>
+      </div>
+    </div>
+
+    <section id="why-us">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">WHY LEARN WITH US</span><h2>ඉගෙනීම පහසු කරන<br>නිවැරදි ක්‍රමවේදයක්.</h2><p>සෑම පාඩමකදීම ඔබට අවශ්‍ය දේ පැහැදිලිව අවබෝධ කරගෙන ඉදිරියට යාමට අවධානය.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon">⌘</div><h3>සංකල්පය මුලින්ම</h3><p>සූත්‍ර කටපාඩම් කිරීමට පෙර ඒවායේ අර්ථය සහ භාවිතය තේරුම් ගැනීමට මඟපෙන්වීම.</p></article>
+          <article class="feature-card"><div class="feature-icon">▧</div><h3>විභාග ප්‍රශ්න පුහුණුව</h3><p>Past papers සහ තෝරාගත් ගැටලු හරහා පිළිතුරු ලිවීමේ හැකියාව දියුණු කිරීම.</p></article>
+          <article class="feature-card"><div class="feature-icon">◷</div><h3>සැලසුම්ගත පන්ති</h3><p>පාඩම්, පුහුණුව සහ නැවත මතක් කිරීම සඳහා පැහැදිලි ඉගෙනුම් සැලැස්මක්.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-art"><div class="about-art-content"><div class="teacher-avatar">👨‍🏫</div><div><div class="about-quote">“ගණිතය අමාරු විෂයක් නොවෙයි. <em>නිවැරදිව තේරුම්ගත යුතු</em> විෂයක්.”</div><div class="about-caption">අභිෂේක් පෙරේරා · Combined Mathematics (Sample profile)</div></div></div></div>
+        <div class="about-copy"><span class="section-kicker">MEET YOUR TEACHER</span><h2>ඔබේ ඉගෙනුම් ගමනට<br>විශ්වාසවන්ත මඟපෙන්වීමක්.</h2><p>ආයුබෝවන්! මම අභිෂේක් පෙරේරා. A/L Combined Mathematics විෂය සරලව සහ ක්‍රමානුකූලව ඉගෙන ගැනීමට සිසුන්ට මඟපෙන්වීම මගේ අරමුණයි. සෑම සිසුවෙකුටම ප්‍රශ්න අසමින්, තේරුම් ගනිමින් සහ පුහුණුවෙන් ඉදිරියට යා හැකි ඉගෙනුම් පරිසරයක් නිර්මාණය කරමු.</p>
+          <ul class="check-list"><li><span class="check">✓</span> Theory lessons</li><li><span class="check">✓</span> Revision sessions</li><li><span class="check">✓</span> Paper discussions</li><li><span class="check">✓</span> Online support</li></ul>
+          <a class="btn btn-dark" href="#contact">ගුරුතුමා සමඟ කතා කරන්න ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="courses" id="courses">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">OUR CLASSES</span><h2>ඔබට ගැළපෙන පන්ති තෝරගන්න.</h2><p>ඔබේ වසර සහ දැනුම් මට්ටම අනුව ගැළපෙන පන්තියක් සමඟ ඉදිරියට යන්න.</p></div>
+        <div class="course-grid">
+          <article class="course-card"><div class="course-number">01</div><div><h3>2027 A/L Theory</h3><p>විෂය නිර්දේශය ආරම්භයේ සිට ආවරණය කරමින් මූලික සංකල්ප සහ ක්‍රමවේද ගොඩනගමු.</p><div class="course-meta"><span>New syllabus</span><span>සිංහල මාධ්‍යය</span></div></div></article>
+          <article class="course-card"><div class="course-number">02</div><div><h3>2026 A/L Revision</h3><p>වැදගත් පාඩම් නැවත ආවරණය කරමින් තෝරාගත් ගැටලු සහ විභාග පුහුණුව සිදු කරමු.</p><div class="course-meta"><span>Revision</span><span>Exam practice</span></div></div></article>
+          <article class="course-card"><div class="course-number">03</div><div><h3>Paper Class</h3><p>පසුගිය විභාග ප්‍රශ්න සහ ආදර්ශ ප්‍රශ්න සාකච්ඡා කරමින් කාල කළමනාකරණය පුහුණු වෙමු.</p><div class="course-meta"><span>Past papers</span><span>Discussion</span></div></div></article>
+          <article class="course-card"><div class="course-number">04</div><div><h3>Individual Guidance</h3><p>ඔබට අපහසු පාඩම් හඳුනාගෙන අවශ්‍ය අමතර පැහැදිලි කිරීම් සහ පුහුණුව ලබාගන්න.</p><div class="course-meta"><span>By appointment</span><span>Online option</span></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">CLASS TIMETABLE</span><h2>පන්ති කාලසටහන</h2><p>ඔබට ගැළපෙන වේලාව තෝරාගෙන අදම ඔබේ ස්ථානය වෙන්කරගන්න.</p></div>
+        <div class="schedule-wrap">
+          <div class="schedule-title"><strong>සතිපතා පන්ති</strong><span>2026 / 2027 · Sample timetable</span></div>
+          <table class="schedule-table"><thead><tr><th>දිනය</th><th>පන්තිය</th><th>වේලාව</th><th>ස්ථානය</th></tr></thead><tbody>
+            <tr><td>සෙනසුරාදා</td><td><span class="class-pill">2027 Theory</span></td><td>8.00 AM – 11.00 AM</td><td>නුවර · පන්ති ශාලාව</td></tr>
+            <tr><td>සෙනසුරාදා</td><td><span class="class-pill">2026 Revision</span></td><td>1.00 PM – 4.00 PM</td><td>Online</td></tr>
+            <tr><td>ඉරිදා</td><td><span class="class-pill">Paper Class</span></td><td>8.30 AM – 11.30 AM</td><td>නුවර · පන්ති ශාලාව</td></tr>
+          </tbody></table>
+          <div class="schedule-note">* මෙහි වේලාවන් සහ ස්ථානය demo තොරතුරු වේ. සැබෑ පන්ති විස්තර අනුව වෙනස් කරන්න.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="results">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">STUDENT FEEDBACK</span><h2>සිසුන්ගේ අදහස්</h2><p>ඔබේ ඉගැන්වීමේ අත්දැකීම ගැන සැබෑ සිසුන්ගේ අදහස් මෙහි පෙන්වන්න.</p></div>
+        <div class="results-grid">
+          <article class="result-card"><div class="stars">★★★★★</div><blockquote>“අමාරුයි කියලා හිතුණු පාඩම් පවා දැන් පියවරෙන් පියවර විසඳගන්න පුළුවන්.”</blockquote><div class="student"><div class="student-avatar">S</div><div><b>සිසුවෙකුගේ නම</b><span>2027 A/L · Demo testimonial</span></div></div></article>
+          <article class="result-card"><div class="stars">★★★★★</div><blockquote>“Paper discussion එක නිසා ප්‍රශ්නවලට පිළිතුරු ලියන ක්‍රමය හොඳින් පුහුණු වුණා.”</blockquote><div class="student"><div class="student-avatar">N</div><div><b>සිසුවෙකුගේ නම</b><span>2026 A/L · Demo testimonial</span></div></div></article>
+          <article class="result-card"><div class="stars">★★★★★</div><blockquote>“Theory එක සරලව පැහැදිලි කරන නිසා පාඩමට අවධානයෙන් සහභාගී වෙන්න ලේසියි.”</blockquote><div class="student"><div class="student-avatar">M</div><div><b>සිසුවෙකුගේ නම</b><span>2027 A/L · Demo testimonial</span></div></div></article>
+        </div>
+        <div class="demo-disclaimer">Demo testimonials only — publish කරන්න පෙර සැබෑ සිසුන්ගේ අවසර ලත් අදහස්වලින් ප්‍රතිස්ථාපනය කරන්න.</div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">GOOD TO KNOW</span><h2>නිතර අසන ප්‍රශ්න</h2><p>පන්තියට සම්බන්ධ වීමට පෙර ඔබට දැනගන්න අවශ්‍ය දේ.</p></div>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>Online පන්තිවලට සහභාගී විය හැකිද?</span><span>＋</span></button><div class="faq-answer">ඔව්. Online පන්ති සඳහා අවශ්‍ය platform එක සහ සම්බන්ධ වීමේ විස්තර WhatsApp හරහා ලබාගත හැකියි.</div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>පන්තියට ලියාපදිංචි වන්නේ කෙසේද?</span><span>＋</span></button><div class="faq-answer">පහත WhatsApp button එකෙන් ඔබේ නම, A/L වර්ෂය සහ කැමති පන්තිය සඳහන් කර පණිවිඩයක් එවන්න.</div></div>
+          <div class="faq-item"><button class="faq-question" aria-expanded="false"><span>නවක සිසුන්ටත් සම්බන්ධ විය හැකිද?</span><span>＋</span></button><div class="faq-answer">ඔව්. ඔබගේ වසර සහ දැනට ඉගෙනගෙන ඇති කොටස දැනුම් දුන්නොත් සුදුසු පන්තිය පිළිබඳ විස්තර ලබාදිය හැකියි.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-box">
+        <div><span class="section-kicker">LET'S GET STARTED</span><h2>ඔබේ A/L ගමන අදම ආරම්භ කරමු.</h2><p>පන්ති වේලාවන්, ගාස්තු සහ ලියාපදිංචි වීම පිළිබඳ වැඩි විස්තර දැනගැනීමට WhatsApp හරහා සම්බන්ධ වන්න.</p><a class="btn btn-dark" href="https://wa.me/94770000000?text=ආයුබෝවන්%20ගුරුතුමනි%2C%20A%2FL%20Combined%20Mathematics%20පන්ති%20පිළිබඳ%20විස්තර%20දැනගැනීමට%20කැමතියි." target="_blank" rel="noopener">WhatsApp හරහා විමසන්න ↗</a></div>
+        <div class="contact-card"><div class="contact-line"><span class="contact-symbol">⌖</span><div><strong>පන්ති ස්ථානය</strong><br>නුවර, ශ්‍රී ලංකාව (Demo)</div></div><div class="contact-line"><span class="contact-symbol">◷</span><div><strong>විමසීම් වේලාව</strong><br>සඳුදා – සෙනසුරාදා · 8.00 AM – 7.00 PM</div></div><div class="contact-line"><span class="contact-symbol">✉</span><div><strong>Email</strong><br>hello@example.com (Demo)</div></div><a class="btn btn-lime" href="https://wa.me/94770000000" target="_blank" rel="noopener">Message on WhatsApp ↗</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><div><div class="footer-brand">ABHISHEK <span>PERERA.</span></div><p>Combined Mathematics · Learn with clarity.</p></div><p>© <span id="year"></span> Abhishek Perera. Demo website by KVSA Web Solution.</p></div></footer>
+  <a class="wa-float" href="https://wa.me/94770000000?text=ආයුබෝවන්%20ගුරුතුමනි%2C%20පන්ති%20පිළිබඳ%20විස්තර%20දැනගැනීමට%20කැමතියි." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">☏</a>
+
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('show');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('show');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.faq-item');
+        const willOpen = !item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(faq => {
+          faq.classList.remove('open');
+          faq.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+          item.classList.add('open');
+          button.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
